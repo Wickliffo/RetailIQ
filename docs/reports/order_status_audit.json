@@ -1,0 +1,13 @@
+{
+    "total_records": 99441,
+    "status_counts": {
+        "delivered": 96478,
+        "invoiced": 314,
+        "shipped": 1107,
+        "processing": 301,
+        "unavailable": 609,
+        "canceled": 625,
+        "created": 5,
+        "approved": 2
+    }
+}

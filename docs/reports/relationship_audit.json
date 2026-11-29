@@ -1,0 +1,103 @@
+{
+    "project": "RetailIQ",
+    "keys": {
+        "orders.order_id": {
+            "record_count": 99441,
+            "missing_key_count": 0,
+            "distinct_non_missing_key_count": 99441,
+            "duplicate_key_occurrences": 0
+        },
+        "customers.customer_id": {
+            "record_count": 99441,
+            "missing_key_count": 0,
+            "distinct_non_missing_key_count": 99441,
+            "duplicate_key_occurrences": 0
+        },
+        "order_items.order_id": {
+            "record_count": 112650,
+            "missing_key_count": 0,
+            "distinct_non_missing_key_count": 98666,
+            "duplicate_key_occurrences": 13984
+        },
+        "order_items.order_item_id": {
+            "record_count": 112650,
+            "missing_key_count": 0,
+            "distinct_non_missing_key_count": 21,
+            "duplicate_key_occurrences": 112629
+        },
+        "payments.order_id": {
+            "record_count": 103886,
+            "missing_key_count": 0,
+            "distinct_non_missing_key_count": 99440,
+            "duplicate_key_occurrences": 4446
+        },
+        "reviews.order_id": {
+            "record_count": 99224,
+            "missing_key_count": 0,
+            "distinct_non_missing_key_count": 98673,
+            "duplicate_key_occurrences": 551
+        },
+        "products.product_id": {
+            "record_count": 32951,
+            "missing_key_count": 0,
+            "distinct_non_missing_key_count": 32951,
+            "duplicate_key_occurrences": 0
+        },
+        "sellers.seller_id": {
+            "record_count": 3095,
+            "missing_key_count": 0,
+            "distinct_non_missing_key_count": 3095,
+            "duplicate_key_occurrences": 0
+        }
+    },
+    "relationships": {
+        "orders_customers": {
+            "parent_key": "customer_id",
+            "child_key": "customer_id",
+            "parent_distinct_keys": 99441,
+            "child_non_missing_records": 99441,
+            "distinct_orphan_keys": 0,
+            "orphan_record_count": 0
+        },
+        "orders_items": {
+            "parent_key": "order_id",
+            "child_key": "order_id",
+            "parent_distinct_keys": 99441,
+            "child_non_missing_records": 112650,
+            "distinct_orphan_keys": 0,
+            "orphan_record_count": 0
+        },
+        "orders_payments": {
+            "parent_key": "order_id",
+            "child_key": "order_id",
+            "parent_distinct_keys": 99441,
+            "child_non_missing_records": 103886,
+            "distinct_orphan_keys": 0,
+            "orphan_record_count": 0
+        },
+        "orders_reviews": {
+            "parent_key": "order_id",
+            "child_key": "order_id",
+            "parent_distinct_keys": 99441,
+            "child_non_missing_records": 99224,
+            "distinct_orphan_keys": 0,
+            "orphan_record_count": 0
+        },
+        "items_products": {
+            "parent_key": "product_id",
+            "child_key": "product_id",
+            "parent_distinct_keys": 32951,
+            "child_non_missing_records": 112650,
+            "distinct_orphan_keys": 0,
+            "orphan_record_count": 0
+        },
+        "items_sellers": {
+            "parent_key": "seller_id",
+            "child_key": "seller_id",
+            "parent_distinct_keys": 3095,
+            "child_non_missing_records": 112650,
+            "distinct_orphan_keys": 0,
+            "orphan_record_count": 0
+        }
+    }
+}

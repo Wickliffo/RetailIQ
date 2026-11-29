@@ -29,6 +29,7 @@ Brazilian E-Commerce Public Dataset by Olist.
 
 Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
+
 Dataset geography: Brazil.
 
 Dataset period: 2016–2018.
@@ -60,7 +61,7 @@ License: CC BY-NC-SA 4.0, subject to verification and compliance.
 - Architecture decisions.
 - Kenyan adaptation strategy.
 - Final business report.
-- Interview-ready project explanation.
+
 
 ## Project Standards
 

@@ -10,21 +10,20 @@ https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
 ## Acquisition Method
 
-Kaggle CLI.
+Manual download from the original Kaggle dataset listing.
 
-## Acquisition Command
+## Extraction
 
-```bash
-kaggle datasets download \
-    -d olistbr/brazilian-ecommerce \
-    -p data/raw
-```
+The downloaded archive was extracted locally and the CSV files
+were moved into `data/raw/`.
 
-## Extraction Command
+## Verification
 
-```bash
-unzip data/raw/brazilian-ecommerce.zip -d data/raw/
-```
+- Nine CSV files discovered.
+- Dataset inventory generated.
+- SHA-256 checksums recorded.
+- Raw files excluded from Git.
+
 
 ## Acquisition Date
 

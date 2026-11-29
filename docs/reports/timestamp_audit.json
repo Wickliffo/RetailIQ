@@ -1,0 +1,73 @@
+{
+    "timestamp_columns": {
+        "order_purchase_timestamp": {
+            "non_missing": 99441,
+            "missing": 0,
+            "invalid": 0
+        },
+        "order_approved_at": {
+            "non_missing": 99281,
+            "missing": 160,
+            "invalid": 0
+        },
+        "order_delivered_carrier_date": {
+            "non_missing": 97658,
+            "missing": 1783,
+            "invalid": 0
+        },
+        "order_delivered_customer_date": {
+            "non_missing": 96476,
+            "missing": 2965,
+            "invalid": 0
+        },
+        "order_estimated_delivery_date": {
+            "non_missing": 99441,
+            "missing": 0,
+            "invalid": 0
+        }
+    },
+    "timestamp_ranges": {
+        "order_purchase_timestamp": {
+            "minimum": "2016-09-04T21:15:19",
+            "maximum": "2018-10-17T17:30:18"
+        },
+        "order_approved_at": {
+            "minimum": "2016-09-15T12:16:38",
+            "maximum": "2018-09-03T17:40:06"
+        },
+        "order_delivered_carrier_date": {
+            "minimum": "2016-10-08T10:34:01",
+            "maximum": "2018-09-11T19:48:28"
+        },
+        "order_delivered_customer_date": {
+            "minimum": "2016-10-11T13:46:32",
+            "maximum": "2018-10-17T13:22:46"
+        },
+        "order_estimated_delivery_date": {
+            "minimum": "2016-09-30T00:00:00",
+            "maximum": "2018-11-12T00:00:00"
+        }
+    },
+    "chronology_checks": {
+        "purchase_before_approval": {
+            "comparable_records": 99281,
+            "violations": 0
+        },
+        "approval_before_carrier": {
+            "comparable_records": 97644,
+            "violations": 1359
+        },
+        "carrier_before_delivery": {
+            "comparable_records": 96475,
+            "violations": 23
+        },
+        "purchase_before_delivery": {
+            "comparable_records": 96476,
+            "violations": 0
+        },
+        "delivery_before_estimated_date": {
+            "comparable_records": 96476,
+            "violations": 7827
+        }
+    }
+}
