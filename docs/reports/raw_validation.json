@@ -1,0 +1,564 @@
+{
+    "project": "RetailIQ",
+    "schema": "raw",
+    "table_counts": {
+        "olist_orders_dataset": 99441,
+        "olist_customers_dataset": 99441,
+        "olist_order_items_dataset": 112650,
+        "olist_order_payments_dataset": 103886,
+        "olist_order_reviews_dataset": 99224,
+        "olist_products_dataset": 32951,
+        "olist_sellers_dataset": 3095
+    },
+    "checks": [
+        {
+            "name": "table_exists_olist_orders_dataset",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required table: olist_orders_dataset"
+        },
+        {
+            "name": "column_exists_olist_orders_dataset_order_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column order_id in table olist_orders_dataset"
+        },
+        {
+            "name": "column_exists_olist_orders_dataset_customer_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column customer_id in table olist_orders_dataset"
+        },
+        {
+            "name": "column_exists_olist_orders_dataset_order_status",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column order_status in table olist_orders_dataset"
+        },
+        {
+            "name": "column_exists_olist_orders_dataset_order_purchase_timestamp",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column order_purchase_timestamp in table olist_orders_dataset"
+        },
+        {
+            "name": "column_exists_olist_orders_dataset_order_approved_at",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column order_approved_at in table olist_orders_dataset"
+        },
+        {
+            "name": "column_exists_olist_orders_dataset_order_delivered_carrier_date",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column order_delivered_carrier_date in table olist_orders_dataset"
+        },
+        {
+            "name": "column_exists_olist_orders_dataset_order_delivered_customer_date",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column order_delivered_customer_date in table olist_orders_dataset"
+        },
+        {
+            "name": "column_exists_olist_orders_dataset_order_estimated_delivery_date",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column order_estimated_delivery_date in table olist_orders_dataset"
+        },
+        {
+            "name": "table_exists_olist_customers_dataset",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required table: olist_customers_dataset"
+        },
+        {
+            "name": "column_exists_olist_customers_dataset_customer_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column customer_id in table olist_customers_dataset"
+        },
+        {
+            "name": "column_exists_olist_customers_dataset_customer_unique_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column customer_unique_id in table olist_customers_dataset"
+        },
+        {
+            "name": "table_exists_olist_order_items_dataset",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required table: olist_order_items_dataset"
+        },
+        {
+            "name": "column_exists_olist_order_items_dataset_order_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column order_id in table olist_order_items_dataset"
+        },
+        {
+            "name": "column_exists_olist_order_items_dataset_order_item_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column order_item_id in table olist_order_items_dataset"
+        },
+        {
+            "name": "column_exists_olist_order_items_dataset_product_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column product_id in table olist_order_items_dataset"
+        },
+        {
+            "name": "column_exists_olist_order_items_dataset_seller_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column seller_id in table olist_order_items_dataset"
+        },
+        {
+            "name": "table_exists_olist_order_payments_dataset",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required table: olist_order_payments_dataset"
+        },
+        {
+            "name": "column_exists_olist_order_payments_dataset_order_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column order_id in table olist_order_payments_dataset"
+        },
+        {
+            "name": "column_exists_olist_order_payments_dataset_payment_type",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column payment_type in table olist_order_payments_dataset"
+        },
+        {
+            "name": "column_exists_olist_order_payments_dataset_payment_value",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column payment_value in table olist_order_payments_dataset"
+        },
+        {
+            "name": "table_exists_olist_order_reviews_dataset",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required table: olist_order_reviews_dataset"
+        },
+        {
+            "name": "column_exists_olist_order_reviews_dataset_review_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column review_id in table olist_order_reviews_dataset"
+        },
+        {
+            "name": "column_exists_olist_order_reviews_dataset_order_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column order_id in table olist_order_reviews_dataset"
+        },
+        {
+            "name": "table_exists_olist_products_dataset",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required table: olist_products_dataset"
+        },
+        {
+            "name": "column_exists_olist_products_dataset_product_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column product_id in table olist_products_dataset"
+        },
+        {
+            "name": "table_exists_olist_sellers_dataset",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required table: olist_sellers_dataset"
+        },
+        {
+            "name": "column_exists_olist_sellers_dataset_seller_id",
+            "category": "structure",
+            "passed": true,
+            "observed": true,
+            "expected": true,
+            "severity": "CRITICAL",
+            "details": "Required column seller_id in table olist_sellers_dataset"
+        },
+        {
+            "name": "missing_olist_orders_dataset_order_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_orders_dataset_customer_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_orders_dataset_order_purchase_timestamp",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_orders_dataset_order_status",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_customers_dataset_customer_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_order_items_dataset_order_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_order_items_dataset_product_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_order_items_dataset_seller_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_order_items_dataset_order_item_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_order_payments_dataset_order_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_order_payments_dataset_payment_type",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_order_reviews_dataset_review_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_order_reviews_dataset_order_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_products_dataset_product_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "missing_olist_sellers_dataset_seller_id",
+            "category": "completeness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Null or blank values found in the checked field."
+        },
+        {
+            "name": "duplicates_olist_orders_dataset_order_id",
+            "category": "uniqueness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Duplicate occurrences in a field expected to be unique."
+        },
+        {
+            "name": "duplicates_olist_customers_dataset_customer_id",
+            "category": "uniqueness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Duplicate occurrences in a field expected to be unique."
+        },
+        {
+            "name": "duplicates_olist_products_dataset_product_id",
+            "category": "uniqueness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Duplicate occurrences in a field expected to be unique."
+        },
+        {
+            "name": "duplicates_olist_sellers_dataset_seller_id",
+            "category": "uniqueness",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Duplicate occurrences in a field expected to be unique."
+        },
+        {
+            "name": "duplicates_olist_order_reviews_dataset_review_id",
+            "category": "uniqueness",
+            "passed": false,
+            "observed": 814,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Duplicate occurrences in a field expected to be unique."
+        },
+        {
+            "name": "orphan_olist_orders_dataset_customer_id_to_olist_customers_dataset_customer_id",
+            "category": "referential_integrity",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Records reference parent keys that do not exist."
+        },
+        {
+            "name": "orphan_olist_order_items_dataset_order_id_to_olist_orders_dataset_order_id",
+            "category": "referential_integrity",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Records reference parent keys that do not exist."
+        },
+        {
+            "name": "orphan_olist_order_payments_dataset_order_id_to_olist_orders_dataset_order_id",
+            "category": "referential_integrity",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Records reference parent keys that do not exist."
+        },
+        {
+            "name": "orphan_olist_order_reviews_dataset_order_id_to_olist_orders_dataset_order_id",
+            "category": "referential_integrity",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Records reference parent keys that do not exist."
+        },
+        {
+            "name": "orphan_olist_order_items_dataset_product_id_to_olist_products_dataset_product_id",
+            "category": "referential_integrity",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Records reference parent keys that do not exist."
+        },
+        {
+            "name": "orphan_olist_order_items_dataset_seller_id_to_olist_sellers_dataset_seller_id",
+            "category": "referential_integrity",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "HIGH",
+            "details": "Records reference parent keys that do not exist."
+        },
+        {
+            "name": "valid_order_statuses",
+            "category": "validity",
+            "passed": true,
+            "observed": 0,
+            "expected": [
+                "delivered",
+                "invoiced",
+                "shipped",
+                "processing",
+                "unavailable",
+                "canceled",
+                "created",
+                "approved"
+            ],
+            "severity": "HIGH",
+            "details": "Values outside the documented allowed set."
+        },
+        {
+            "name": "chronology_purchase_before_approval",
+            "category": "chronology",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "MEDIUM",
+            "details": "Records violate the tested timestamp ordering."
+        },
+        {
+            "name": "chronology_approval_before_carrier",
+            "category": "chronology",
+            "passed": false,
+            "observed": 1359,
+            "expected": 0,
+            "severity": "MEDIUM",
+            "details": "Records violate the tested timestamp ordering."
+        },
+        {
+            "name": "chronology_carrier_before_delivery",
+            "category": "chronology",
+            "passed": false,
+            "observed": 23,
+            "expected": 0,
+            "severity": "MEDIUM",
+            "details": "Records violate the tested timestamp ordering."
+        },
+        {
+            "name": "chronology_purchase_before_delivery",
+            "category": "chronology",
+            "passed": true,
+            "observed": 0,
+            "expected": 0,
+            "severity": "MEDIUM",
+            "details": "Records violate the tested timestamp ordering."
+        },
+        {
+            "name": "chronology_delivery_before_estimated",
+            "category": "chronology",
+            "passed": false,
+            "observed": 7827,
+            "expected": 0,
+            "severity": "MEDIUM",
+            "details": "Records violate the tested timestamp ordering."
+        }
+    ]
+}
