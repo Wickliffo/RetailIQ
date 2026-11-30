@@ -32,3 +32,15 @@ logs/*
 # OS
 .DS_Store
 Thumbs.dbdata/raw/
+# dbt generated artifacts
+dbt/retailiq_dbt/target/
+dbt/retailiq_dbt/logs/
+dbt/retailiq_dbt/dbt_packages/
+
+# dbt environment
+.venv-dbt/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
