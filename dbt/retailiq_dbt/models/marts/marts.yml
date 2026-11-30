@@ -1,0 +1,98 @@
+version: 2
+
+models:
+
+  - name: mart_order_performance
+    description: >
+      Reporting-ready order-level dataset combining order
+      lifecycle, financial, delivery, payment and review
+      information.
+      Grain: one row per order_id.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        tests:
+          - unique
+          - not_null
+
+      - name: order_purchase_date
+        description: Date the order was purchased.
+
+      - name: order_purchase_month
+        description: Purchase month used for reporting.
+
+      - name: total_item_price
+        description: Merchandise value excluding freight.
+
+      - name: total_freight_value
+        description: Freight value across order items.
+
+      - name: total_order_value
+        description: Merchandise value plus freight.
+
+      - name: delivery_outcome
+        description: >
+          Delivery classification derived from the
+          delivery outcome in the intermediate model.
+
+  - name: mart_delivery_performance
+    description: >
+      Reporting dataset focused on delivery performance,
+      delivery duration, actual versus estimated delivery,
+      and operational order context.
+      Grain: one row per order_id.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        tests:
+          - unique
+          - not_null
+
+      - name: delivery_status_category
+        description: >
+          Delivery classification distinguishing late,
+          on-time or early, unclassified delivered,
+          canceled and not-delivered orders.
+
+      - name: delivery_days
+        description: Elapsed time from purchase to delivery.
+
+      - name: delivery_delay_days
+        description: >
+          Actual delivery timestamp minus estimated
+          delivery timestamp in days.
+
+  - name: mart_product_performance
+    description: >
+      Item-level reporting dataset containing product,
+      category, seller, merchandise value, freight
+      and order-delivery context.
+      Grain: one row per order_id and order_item_id.
+
+    columns:
+      - name: order_id
+        description: Order identifier for the item.
+        tests:
+          - not_null
+
+      - name: order_item_id
+        description: Item sequence within the order.
+        tests:
+          - not_null
+
+      - name: product_id
+        description: Product identifier.
+
+      - name: seller_id
+        description: Seller identifier.
+
+      - name: price
+        description: Merchandise price of the item.
+
+      - name: freight_value
+        description: Freight allocated to the item.
+
+      - name: item_total_value
+        description: Item price plus freight.
