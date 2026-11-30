@@ -31,7 +31,8 @@ logs/*
 
 # OS
 .DS_Store
-Thumbs.dbdata/raw/
+Thumbs.db
+ data/raw/
 # dbt generated artifacts
 dbt/retailiq_dbt/target/
 dbt/retailiq_dbt/logs/
