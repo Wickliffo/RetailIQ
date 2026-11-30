@@ -1,0 +1,96 @@
+version: 2
+
+models:
+
+  - name: int_order_items
+    description: >
+      Enriched item-level records combining staged order items
+      with product attributes and English category translations.
+      Grain: one row per order_id and order_item_id.
+
+    columns:
+      - name: order_id
+        description: Order identifier.
+        tests:
+          - not_null
+
+      - name: order_item_id
+        description: Item sequence identifier within an order.
+        tests:
+          - not_null
+
+  - name: int_order_item_summary
+    description: >
+      Aggregated order-item data with basket size, merchandise
+      value, freight and product-category counts.
+      Grain: one row per order_id.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier at summary grain.
+        tests:
+          - unique
+          - not_null
+
+  - name: int_order_payments_summary
+    description: >
+      Aggregated payment information for each order.
+      Grain: one row per order_id with payment records.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier at payment summary grain.
+        tests:
+          - unique
+          - not_null
+
+  - name: int_order_reviews_summary
+    description: >
+      Aggregated customer review information for each reviewed order.
+      Grain: one row per order_id with review records.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier at review summary grain.
+        tests:
+          - unique
+          - not_null
+
+  - name: int_orders_enriched
+    description: >
+      Central order-level intermediate model combining order
+      lifecycle, item summaries, payment summaries, review
+      summaries and delivery outcome calculations.
+      Grain: one row per order_id from staged orders.
+
+    columns:
+      - name: order_id
+        description: Unique order identifier.
+        tests:
+          - unique
+          - not_null
+
+      - name: order_status
+        description: Standardized order status.
+
+      - name: is_delivered
+        description: >
+          Indicates whether the order has a delivered status
+          and a recorded customer-delivery timestamp.
+
+      - name: is_late_delivery
+        description: >
+          Indicates whether a delivered order arrived after
+          its estimated delivery timestamp. NULL where the
+          delivery outcome cannot be classified.
+
+      - name: delivery_days
+        description: >
+          Elapsed days from purchase timestamp to actual
+          customer-delivery timestamp.
+
+      - name: delivery_delay_days
+        description: >
+          Difference in days between actual and estimated
+          delivery timestamps. Positive values indicate
+          delivery after the estimate.
