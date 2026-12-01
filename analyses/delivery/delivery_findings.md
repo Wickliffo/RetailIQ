@@ -263,3 +263,106 @@ and examine origin-destination and carrier relationships.
 These findings provide a descriptive operational baseline. Further
 shipment-level and causal analysis would be required before
 recommending specific logistics interventions.
+
+## 13. Delivery stage decomposition
+
+This investigation separates confirmed delivery duration into
+three chronological stages:
+
+- Pre-handoff: purchase timestamp to carrier handoff timestamp.
+- Post-handoff: carrier handoff timestamp to customer delivery.
+- Total delivery: purchase timestamp to customer delivery timestamp.
+
+Only records with complete and chronologically valid timestamps
+are included in stage-duration calculations.
+
+### Timestamp validation
+
+| Metric | Result |
+|---|---:|
+| Confirmed delivered orders | 96,470 |
+| Valid complete timestamp sequences | 96,281 |
+| Invalid timestamp sequences | 189 |
+| Valid sequence coverage | 99.80% |
+
+The 189 excluded records were classified as follows:
+
+| Exclusion reason | Total | Late | On-time/early |
+|---|---:|---:|---:|
+| Carrier timestamp before purchase | 165 | 3 | 162 |
+| Customer delivery before carrier handoff | 23 | 0 | 23 |
+| Missing carrier timestamp | 1 | 1 | 0 |
+| **Total** | **189** | **4** | **185** |
+
+Original timestamps were retained without automatic correction.
+Invalid sequences were excluded from stage-duration calculations.
+
+### Overall stage-duration distribution
+
+All durations are measured in days.
+
+| Stage | Orders | Mean | Median | P75 | P90 | P95 | Maximum |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Pre-handoff | 96,281 | 3.23 | 2.20 | 4.07 | 6.40 | 8.87 | 125.78 |
+| Post-handoff | 96,281 | 9.33 | 7.10 | 12.03 | 18.91 | 24.22 | 205.19 |
+| Total delivery | 96,281 | 12.57 | 10.23 | 15.73 | 23.11 | 29.29 | 209.63 |
+
+### Late versus on-time/early stage durations
+
+| Stage | Delivery group | Orders | Mean | Median | P90 |
+|---|---|---:|---:|---:|---:|
+| Pre-handoff | Late | 7,822 | 5.84 | 3.44 | 13.78 |
+| Pre-handoff | On-time or early | 88,459 | 3.00 | 2.14 | 6.09 |
+| Post-handoff | Late | 7,822 | 25.68 | 23.92 | 42.67 |
+| Post-handoff | On-time or early | 88,459 | 7.89 | 6.92 | 15.08 |
+| Total delivery | Late | 7,822 | 31.52 | 29.15 | 47.95 |
+| Total delivery | On-time or early | 88,459 | 10.89 | 9.74 | 19.28 |
+
+### Interpretation
+
+The post-handoff stage accounts for approximately 74.2% of the
+mean total delivery duration in the valid timestamp population.
+
+Late deliveries have a higher average duration in both stages.
+The difference between late and on-time/early groups is 2.84 days
+for pre-handoff duration and 17.79 days for post-handoff duration.
+
+The larger post-handoff difference makes this stage a priority for
+further operational investigation.
+
+These are descriptive comparisons. They do not establish that
+carriers caused the delays or that the post-handoff stage
+independently caused late delivery. The late-delivery classification
+and stage durations are derived from related delivery timestamps.
+
+### Operational implications
+
+1. Investigate what happens between carrier handoff and customer
+   receipt, including transit, sorting, failed delivery attempts
+   and last-mile processes.
+2. Obtain shipment-level tracking events and carrier identifiers
+   before attributing responsibility.
+3. Examine extreme stage-duration observations separately.
+4. Investigate the 189 invalid timestamp records as data-quality
+   exceptions rather than silently correcting them.
+5. Preserve the distinction between the 96,470 confirmed deliveries
+   in the overall baseline and the 96,281 valid sequences used for
+   stage-duration analysis.
+
+## 14. Updated conclusion
+
+The delivery investigation identifies an overall late-delivery
+rate of 8.11% among 96,470 confirmed deliveries.
+
+The stage decomposition adds evidence that the post-handoff period
+is the larger component of average delivery duration and shows a
+substantially larger duration difference between late and
+on-time/early deliveries than the pre-handoff period.
+
+This makes the post-handoff process a priority for further
+investigation. However, the available timestamps do not identify
+the responsible logistics participant or establish causality.
+
+Further shipment tracking, carrier, delivery-attempt and
+destination-level operational data are needed before assigning
+responsibility or recommending targeted logistics interventions.
