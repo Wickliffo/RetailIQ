@@ -1,0 +1,2 @@
+group_a,group_a_late,group_a_not_late,group_b,group_b_late,group_b_not_late,fisher_odds_ratio,fisher_p_value,minimum_expected_cell_count
+multiple_sellers,18,1257,single_seller,7808,87387,0.16026705367972144,2.7658876183923975e-26,103.43267336995957

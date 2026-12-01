@@ -1,0 +1,5 @@
+dataset,rows,late_or_canceled
+freight_delivery,96470,7826
+seller_delivery,96470,7826
+payment_cancellation,99440,625
+order_value_cancellation,98666,461
